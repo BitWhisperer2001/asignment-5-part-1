@@ -1,17 +1,9 @@
-CROSS_COMPILE ?= gcc
-
-TOOL_INSTALL=aarch64-none-linux-gnu-
+CROSS_COMPILE ?=
+CC = $(CROSS_COMPILE)gcc
 
 all:
-ifeq ($(CROSS_COMPILE), aarch64-none-linux-gnu-gcc)
-	$(CROSS_COMPILE) -Wall -o writer writer.c
-else
-	$(CROSS_COMPILE) -Wall -o writer writer.c
-endif
+	$(CC) $(CFLAGS) $(LDFLAGS) -Wall -o writer writer.c
 
-
-.PHONY : clean
+.PHONY: clean
 clean:
-	rm -rf *.o
-	rm -rf *.txt
-	rm -rf writer
+	rm -rf *.o writer
